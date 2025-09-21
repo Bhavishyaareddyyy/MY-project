@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>HireMatch - Automated Resume Relevance Check</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <header>
+    <div class="logo">HireMatch</div>
+    <div class="quote">Empowering your hiring process with smart automation</div>
+    <div class="right-info">
+      <a href="{{ url_for('index') }}">Home</a>
+      <a href="{{ url_for('index') }}">Login</a> <!-- Adjust login route if you add one -->
+    </div>
+  </header>
+
+  <main>
+ <!-- Step 1 -->
+  <section class="step" data-step="1">
+    <h2>Step 1: Upload Job Description</h2>
+    <form id="jdForm" class="form-bar">
+      <input type="file" name="jdFile" id="jdFile" accept=".pdf,.docx,.txt" required />
+      <button type="submit">Upload JD</button>
+    </form>
+  </section>
+  <!-- Step 2 -->
+  <section class="step" data-step="2">
+    <h2>Step 2: Upload Resume</h2>
+    <form id="resumeForm" class="form-bar">
+      <input type="file" name="resumeFile" id="resumeFile" accept=".pdf,.docx" required />
+      <button type="submit">Upload Resume</button>
+    </form>
+  </section>
+  <!-- Step 2.5: Compare Button -->
+  <section class="step" data-step="2.5">
+    <div style="text-align:center;">
+      <button id="compareBtn" type="button">Compare JD & Resume</button>
+    </div>
+  </section>
+  <!-- Step 3 -->
+  <section class="step" data-step="3">
+    <h2>Step 3: View Results</h2>
+    <div id="results">
+      <p>No results yet. Please upload JD & Resume first.</p>
+    </div>
+  </section>
+</main>
+
+  <footer>
+    HireMatch © 2025 | Innomatics Research Labs
+  </footer>
+
+  <script src="{{ url_for('static', filename='script1.js') }}"></script>
+</body>
+</html>
